@@ -1,0 +1,28 @@
+Depuis 2020, la compétition pour la domination de l’intelligence artificielle s’est intensifiée entre Washington et Pékin. Les deux superpuissances investissent des milliards dans la recherche, les infrastructures et le recrutement de talents. Pour les États-Unis, il s’agit de conserver leur avance historique. Pour la Chine, c’est une question de souveraineté technologique.
+
+1. Les chiffres clés de la course
+
+Investissements :
+
+USA : 50 milliards $/an (public + privé)
+
+Chine : 30 milliards $/an, mais croissance de 20% par an
+
+Brevetage : La Chine dépasse désormais les USA en nombre de brevets IA déposés.
+
+Recherche : 60% des meilleurs labos IA sont américains, mais la Chine rattrape son retard.
+
+2. Les forces et faiblesses de chaque camp 
+
+États-Unis :
+Avance en algorithmes (OpenAI, Google DeepMind)
+Leadership des GAFAM (Microsoft, Nvidia)
+Dépendance aux puces taïwanaises (TSMC)
+
+Chine :
+Stratégie étatique claire (plan "IA 2030")
+Accès aux données massives (surveillance, réseaux sociaux)
+Sanctions américaines limitant l’accès aux semi-conducteurs
+
+Conclusion : Cette rivalité façonne déjà notre avenir. L’Europe, malgré des atouts (Mistral AI, GDPR), peine à exister dans ce duel.
+
