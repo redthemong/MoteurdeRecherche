@@ -3,6 +3,7 @@ import re
 import math
 import nltk
 from nltk.corpus import stopwords
+from nltk.stem.snowball import SnowballStemmer
 
 nltk.download('stopwords')
 
@@ -15,6 +16,11 @@ def tokeniser(texte):
     stop_wordsfr = set(stopwords.words('french'))
     stop_wordsen = set(stopwords.words('english'))
     tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
+
+    # Lematisation 
+    stemmer = SnowballStemmer('french')
+    tokens = [stemmer.stem(t) for t in tokens]
+    
     return tokens
 
 
