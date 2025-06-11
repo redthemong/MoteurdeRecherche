@@ -17,10 +17,10 @@ def tokeniser(texte):
     stop_wordsen = set(stopwords.words('english'))
     tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
 
-    # Lematisation 
+    # Lemmatisation 
     stemmer = SnowballStemmer('french')
     tokens = [stemmer.stem(t) for t in tokens]
-    
+
     return tokens
 
 
