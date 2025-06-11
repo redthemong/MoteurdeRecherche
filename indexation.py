@@ -1,11 +1,22 @@
 import os
 import re
 import math
+import nltk
+from nltk.corpus import stopwords
+
+nltk.download('stopwords')
 
 def tokeniser(texte):
     texte = texte.lower()
     texte = re.sub(r'[^\w\s]', '', texte)
-    return texte.split()
+    tokens = texte.split()
+
+    # Gestion des STOP WORDS 
+    stop_wordsfr = set(stopwords.words('french'))
+    stop_wordsen = set(stopwords.words('english'))
+    tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
+    return tokens
+
 
 def construire_index(corpus_dir):
     index = {}          # index inversé : mot → {doc: fréquence brute}
