@@ -3,6 +3,7 @@ import sys
 import indexation
 import recherche
 import os
+import random
 
 def afficher_extrait_index(index, max_mots=10):
     print("\n Extrait de l'index inversé (10 mots max) :")
@@ -22,9 +23,10 @@ def indexer_corpus(corpus_dir):
     # Affichage de test
     print("\n Extrait TF-IDF (5 mots) :")
     count = 0
-    for mot in index:
-        print(f"{mot}")
-        print(f"  TF : {tf[mot]}")
+    echantillon=random.sample(list(index.keys()),min(5, len(index)))
+    for mot in echantillon:
+        print(f"  MOT :{mot}")
+        print(f"  TF  : {tf[mot]}")
         print(f"  IDF : {idf[mot]:.3f}")
         count += 1
         if count >= 5:
@@ -55,7 +57,7 @@ def main():
 
             for doc, score in resultats[:10]:
                 chemin = os.path.join(corpus_dir, doc)
-                print(doc+"chemin vers le fichier :"+chemin+"\n")
+                print(doc+ "\n|||||||| Chemin vers le fichier |||||||| :"+chemin+"\n")
 
 if __name__ == "__main__":
     main()
