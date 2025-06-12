@@ -3,23 +3,23 @@ import re
 import math
 import nltk
 from nltk.corpus import stopwords
-from nltk.stem.snowball import SnowballStemmer
+import spacy
 
 nltk.download('stopwords')
+nlp=spacy.load("fr_core_news_sm")
 
 def tokeniser(texte):
     texte = texte.lower()
     texte = re.sub(r'[^\w\s]', '', texte)
-    tokens = texte.split()
+
+    # Lemmatisation avec Spacy car Nltk ne prend pas bien en charge le francais
+    doc=nlp(texte)
+    tokens=[token.lemma_ for token in doc]
 
     # Gestion des STOP WORDS 
     stop_wordsfr = set(stopwords.words('french'))
     stop_wordsen = set(stopwords.words('english'))
     tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
-
-    # Lemmatisation 
-    stemmer = SnowballStemmer('french')
-    tokens = [stemmer.stem(t) for t in tokens]
 
     return tokens
 
