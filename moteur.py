@@ -1,6 +1,8 @@
 import time
 import sys
 import indexation
+import recherche
+import os
 
 def afficher_extrait_index(index, max_mots=10):
     print("\n Extrait de l'index inversé (10 mots max) :")
@@ -36,7 +38,7 @@ def main():
         return
 
     corpus_dir = sys.argv[2]
-    index = indexer_corpus(corpus_dir)
+    index,tf,idf = indexer_corpus(corpus_dir)
 
     while True:
         requete = input("\n> tapez votre requête, ou « :exit » pour quitter : ").strip()
@@ -48,7 +50,12 @@ def main():
             index = indexer_corpus(corpus_dir)
         else:
             print(f"(Simulation) Recherche pour : {requete}")
-            print("A FAIRE PLUS TARD")
+            resultats=recherche.rechercher(requete,tf,idf)
+            print("\n Voici les resultats les plus pertinents :")
+
+            for doc, score in resultats[:10]:
+                chemin = os.path.join(corpus_dir, doc)
+                print(doc+"chemin vers le fichier :"+chemin+"\n")
 
 if __name__ == "__main__":
     main()
