@@ -42,6 +42,7 @@ def rechercher(requete,tf,idf):
     tokens=ix.tokeniser(requete) # tokenisation de la requete
     vecteur_requete=construire_vecteur_tfidf_requete(tokens,idf) 
 
+    
     # On ignore les documents qui n'ont pas d'occurence du tout d'aucun mot-clef de la requete
     les_scores={}
     documents = set()
@@ -51,8 +52,8 @@ def rechercher(requete,tf,idf):
 
     for doc in documents:
         vecteur_doc={}
-        for token in vecteur_requete:
-            if(token in tf and doc in tf[token]):
+        for token in tf:
+            if(doc in tf[token]):
                 vecteur_doc[token]=tf[token][doc]*idf.get(token,0) # Vecteur tf-idf pour chaque document 
         score= score_cosinus(vecteur_requete,vecteur_doc) # calcul de la similarite cosinus
         les_scores[doc]=score # score cosinus par doc
