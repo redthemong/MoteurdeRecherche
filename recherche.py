@@ -1,4 +1,4 @@
-import indexation
+import indexation as ix
 import math
 import numpy as np
 
@@ -37,3 +37,24 @@ def score_cosinus(vect1,vect2):
     norme2 = np.linalg.norm(v2)
 
     return produit_scalaire / (norme1 * norme2) if (norme1 * norme2) != 0.0 else 0.0
+
+def rechercher(requete,tf,idf):
+    tokens=ix.tokeniser(requete) # tokenisation de la requete
+    vecteur_requete=construire_vecteur_tfidf_requete(tokens,idf) 
+
+    # On ignore les documents qui n'ont pas d'occurence du tout d'aucun mot-clef de la requete
+    les_scores={}
+    documents = set()
+    for token in vecteur_requete:
+        if(token in tf):
+            documents.update(tf[token].keys())
+
+    for doc in documents:
+        vecteur_doc={}
+        for token in vecteur_requete:
+            if(token in tf and doc in tf[token]):
+                vecteur_doc[token]=tf[token][doc]*idf.get(token,0) # Vecteur tf-idf pour chaque document 
+        score= score_cosinus(vecteur_requete,vecteur_doc) # calcul de la similarite cosinus
+        les_scores[doc]=score # score cosinus par doc
+    resultats=sorted(les_scores.items(), key=lambda x: x[1], reverse=True) # tri des resultats (pertinence)
+    return resultats
