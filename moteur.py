@@ -57,7 +57,7 @@ def main():
 
             for doc, score in resultats[:10]:
                 chemin = os.path.join(corpus_dir, doc)
-                print(doc+ "\n|||||||| Chemin vers le fichier |||||||| :"+chemin+"\n")
+                print(doc + f" --> Score cosinus : {score:.3f} "+ "\n|||||||| Chemin vers le fichier |||||||| :"+chemin+"\n")
 
 if __name__ == "__main__":
     main()
