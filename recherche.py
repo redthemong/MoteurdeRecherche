@@ -66,3 +66,13 @@ def rechercher(requete,tf,idf,corpus_dir):
             snippet=generer_snippet(texte,tokens)
             resultats_scores_snippets.append((doc,score,snippet))
     return resultats_scores_snippets
+
+def generer_snippet(contenu,tokens):
+    contenu_nv=contenu.lower()
+    for mot_clef in tokens:
+        i=contenu_nv.find(mot_clef)
+        if(i != -1):
+            debut=max(0, i-30)
+            fin=min(len(contenu),i+len(mot_clef)+30)
+            return "... "+contenu[debut:fin].replace('\n',' ')+" ..."
+    return "Pas d'extrait trouve"

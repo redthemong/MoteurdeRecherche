@@ -52,12 +52,17 @@ def main():
             index = indexer_corpus(corpus_dir)
         else:
             print(f"(Simulation) Recherche pour : {requete}")
-            resultats=recherche.rechercher(requete,tf,idf)
-            print("\n Voici les resultats les plus pertinents :")
-
-            for doc, score in resultats[:10]:
+            resultats=recherche.rechercher(requete,tf,idf,corpus_dir)
+            print("\n Voici les resultats les plus pertinents :\n")
+            i=1
+            for doc, score, snippet in resultats[:10]:
                 chemin = os.path.join(corpus_dir, doc)
-                print(doc + f" --> Score cosinus : {score:.3f} "+ "\n|||||||| Chemin vers le fichier |||||||| :"+chemin+"\n")
-
+                print(f"\t{i}) "+ doc + f" --> Score cosinus : {score:.3f}")
+                print(" *************** ")
+                print(" *** Snippet *** :  " + snippet)
+                print(" *************** ")
+                print("|^|^|^|^| Chemin vers le fichier |^|^|^|^| : "+chemin+"\n")
+                i+=1
+                
 if __name__ == "__main__":
     main()
