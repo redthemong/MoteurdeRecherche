@@ -1,5 +1,5 @@
 import indexation as ix
-import math
+import os
 import numpy as np
 
 def construire_vecteur_tfidf_requete(tokens, idf):
@@ -38,11 +38,10 @@ def score_cosinus(vect1,vect2):
 
     return produit_scalaire / (norme1 * norme2) if (norme1 * norme2) != 0.0 else 0.0
 
-def rechercher(requete,tf,idf):
+def rechercher(requete,tf,idf,corpus_dir):
     tokens=ix.tokeniser(requete) # tokenisation de la requete
     vecteur_requete=construire_vecteur_tfidf_requete(tokens,idf) 
 
-    
     # On ignore les documents qui n'ont pas d'occurence du tout d'aucun mot-clef de la requete
     les_scores={}
     documents = set()
@@ -58,4 +57,12 @@ def rechercher(requete,tf,idf):
         score= score_cosinus(vecteur_requete,vecteur_doc) # calcul de la similarite cosinus
         les_scores[doc]=score # score cosinus par doc
     resultats=sorted(les_scores.items(), key=lambda x: x[1], reverse=True) # tri des resultats (pertinence)
-    return resultats
+    
+    resultats_scores_snippets=[]
+    for doc, score in resultats[:10]:
+        chemin = os.path.join(corpus_dir, doc)
+        with open(chemin,'r',encoding='utf-8') as f:
+            texte=f.read()
+            snippet=generer_snippet(texte,tokens)
+            resultats_scores_snippets.append((doc,score,snippet))
+    return resultats_scores_snippets
