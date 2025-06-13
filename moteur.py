@@ -51,7 +51,7 @@ def main():
             print("Reindexation demandée…")
             index = indexer_corpus(corpus_dir)
         else:
-            print(f"\n\n(Simulation) Recherche pour : {requete}")
+            print(f"\n\n Recherche pour : {requete}")
             resultats=recherche.rechercher(requete,tf,idf,corpus_dir)
             print("\n Voici les resultats les plus pertinents :\n")
             i=1
