@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Moteur de Recherche</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
 </head>
 <body>
-    <h1>Moteur de Recherche</h1>
+    <div class="container">
+        <h1>Moteur de Recherche</h1>
 
     <form method="POST">
         <input type="text" name="query" placeholder="Entrez votre requête" value="{{ query }}" required>
@@ -17,7 +20,7 @@
         <ul>
         {% for doc, score, snippet in results %}
             <li>
-                <strong>{{ doc }}</strong> (score : {{ "%.4f"|format(score) }})<br>
+                <strong>{{ doc }}</strong> <br> <span>score :</span> {{ "%.4f"|format(score) }}<br>
                 {{ snippet }}
             </li>
         {% endfor %}
@@ -27,5 +30,7 @@
             <p>Aucun résultat trouvé pour "{{ query }}".</p>
         {% endif %}
     {% endif %}
+    </div>
+    
 </body>
 </html>
