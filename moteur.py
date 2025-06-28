@@ -1,38 +1,8 @@
 import time
 import sys
-import indexation
 import recherche
 import os
-import random
-
-def afficher_extrait_index(index, max_mots=10):
-    print("\n Extrait de l'index inversé (10 mots max) :")
-    count = 0
-    for mot, docs in index.items():
-        print(f"{mot} : {docs}")
-        count += 1
-        if count >= max_mots:
-            break
-def indexer_corpus(corpus_dir):
-    print("> indexation en cours…")
-    debut = time.time()
-    index, tf, idf = indexation.construire_index(corpus_dir)
-    duree = time.time() - debut
-    print(f"> indexation terminée : {len(index)} mots indexés en {duree:.3f} s.")
-
-    # Affichage de test
-    print("\n Extrait TF-IDF (5 mots) :")
-    count = 0
-    echantillon=random.sample(list(index.keys()),min(5, len(index)))
-    for mot in echantillon:
-        print(f"  MOT :{mot}")
-        print(f"  TF  : {tf[mot]}")
-        print(f"  IDF : {idf[mot]:.3f}")
-        count += 1
-        if count >= 5:
-            break
-
-    return index, tf, idf
+import interface as ui
 
 def main():
     if len(sys.argv) < 3 or sys.argv[1] != "--corpus":
@@ -40,7 +10,7 @@ def main():
         return
 
     corpus_dir = sys.argv[2]
-    index,tf,idf = indexer_corpus(corpus_dir)
+    index,tf,idf = ui.indexer_corpus(corpus_dir)
 
     while True:
         requete = input("\n> tapez votre requête, ou « :exit » pour quitter : ").strip()
@@ -49,7 +19,7 @@ def main():
             break
         elif requete == ":reindex":
             print("Reindexation demandée…")
-            index = indexer_corpus(corpus_dir)
+            index = ui.indexer_corpus(corpus_dir)
         else:
             print(f"\n\n Recherche pour : {requete}")
             resultats=recherche.rechercher(requete,tf,idf,corpus_dir)
