@@ -9,11 +9,18 @@
 <body>
     <div class="container">
         <h1>Moteur de Recherche</h1>
+    <button id="toggle-dark-mode" style="float: right; margin-bottom: 10px;">🌙 Mode sombre</button>
+    
 
     <form method="POST">
         <input type="text" name="query" placeholder="Entrez votre requête" value="{{ query }}" required>
         <button type="submit">Rechercher</button>
     </form>
+     {% if correction and correction != query %}
+      <p style="color: #444;">
+        Voulez-vous dire : <strong style="color: #0056b3;">{{ correction }}</strong> ?
+      </p>
+    {% endif %}
 
     {% if results %}
         <h2>Résultats pour : "{{ query }}"</h2>
@@ -30,7 +37,29 @@
             <p>Aucun résultat trouvé pour "{{ query }}".</p>
         {% endif %}
     {% endif %}
+
+       
+
     </div>
-    
+<script>
+  const toggleButton = document.getElementById('toggle-dark-mode');
+
+  // Charger la préférence enregistrée
+  if (localStorage.getItem('dark-mode') === 'enabled') {
+    document.body.classList.add('dark-mode');
+  }
+
+  toggleButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    // Enregistrer la préférence
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('dark-mode', 'enabled');
+    } else {
+      localStorage.setItem('dark-mode', 'disabled');
+    }
+  });
+</script>
+
 </body>
 </html>
