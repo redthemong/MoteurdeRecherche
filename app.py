@@ -7,7 +7,7 @@ from textblob import TextBlob
 app = Flask(__name__)  
 
 corpus_dir = "./corpus"
-index, tf, idf = indexation.construire_index(corpus_dir)
+index, tf, idf,lend,docs = indexation.construire_index(corpus_dir)
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
@@ -23,7 +23,7 @@ def home():
         if correction.lower() != query.lower():
             print(f"Suggestion : {correction}")
         
-        results = recherche.rechercher(query, tf, idf, corpus_dir)
+        results = recherche.rechercher_vecteur(query, tf, idf, corpus_dir,docs)
         print(f"Résultats trouvés : {results}")
 
     return render_template('index.html', results=results, query=query, correction=correction)
