@@ -14,11 +14,11 @@ def afficher_extrait_index(index, max_mots=10):
 def indexer_corpus(corpus_dir):
     print("> indexation en cours…")
     debut = time.time()
-    index, tf, idf = indexation.construire_index(corpus_dir)
+    index, tf, idf, lend, docs= indexation.construire_index(corpus_dir)
     duree = time.time() - debut
-    print(f"> indexation terminée : {len(index)} mots indexés en {duree:.3f} s.")
+    print(f"> indexation terminée : {lend} documents indexés en {duree:.3f} s.")
 
-    # Affichage de test
+    ''' Affichage de test
     print("\n Extrait TF-IDF (5 mots) :")
     count = 0
     echantillon=random.sample(list(index.keys()),min(5, len(index)))
@@ -28,7 +28,7 @@ def indexer_corpus(corpus_dir):
         print(f"  IDF : {idf[mot]:.3f}")
         count += 1
         if count >= 5:
-            break
+            break '''
 
-    return index, tf, idf
+    return index, tf, idf, lend, docs
 
