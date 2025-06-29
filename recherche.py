@@ -3,7 +3,7 @@ import os
 import numpy as np
 from lark import Lark,Transformer,v_args
 
-GRAMMAIRE="""
+GRAMMAIRE=r"""
     start: exp
     exp: exp "OR"i exp2      -> ou
         | exp2
@@ -14,7 +14,7 @@ GRAMMAIRE="""
     exp4: "NOT"i exp4        -> sauf
         | "(" exp ")"       -> parenth
         | TERME             -> terme
-    TERME: /[^\s()]+/  # sauf les espaces
+    TERME: /[^\s()]+/       # sauf les espaces
     %ignore " "             # ignore les espaces
 """
 @v_args(inline=True)
