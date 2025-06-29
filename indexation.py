@@ -15,7 +15,8 @@ def tokeniser(texte):
     # Gestion des STOP WORDS 
     stop_wordsfr = set(stopwords.words('french'))
     stop_wordsen = set(stopwords.words('english'))
-    tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
+    operateurs={'and','or','not','AND','OR','NOT'}
+    tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr and t not in operateurs]
 
     # Lemmatisation 
     stemmer = SnowballStemmer('french')
@@ -60,4 +61,4 @@ def construire_index(corpus_dir):
         df = len(docs)
         idf[mot] = math.log(nb_docs / df) if df > 0 else 0.0
 
-    return index, tf, idf
+    return index, tf, idf, nb_docs, freqs_doc.keys()

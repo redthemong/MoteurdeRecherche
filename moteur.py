@@ -1,4 +1,3 @@
-import time
 import sys
 import recherche
 import os
@@ -10,7 +9,7 @@ def main():
         return
 
     corpus_dir = sys.argv[2]
-    index,tf,idf = ui.indexer_corpus(corpus_dir)
+    index,tf,idf,lend,docs = ui.indexer_corpus(corpus_dir)
 
     while True:
         requete = input("\n> tapez votre requête, ou « :exit » pour quitter : ").strip()
@@ -22,7 +21,7 @@ def main():
             index = ui.indexer_corpus(corpus_dir)
         else:
             print(f"\n\n Recherche pour : {requete}")
-            resultats=recherche.rechercher(requete,tf,idf,corpus_dir)
+            resultats=recherche.rechercher_vecteur(requete,tf,idf,corpus_dir,docs)
             print("\n Voici les resultats les plus pertinents :\n")
             i=1
             for doc, score, snippet in resultats[:10]:
