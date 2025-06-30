@@ -14,7 +14,7 @@ GRAMMAIRE=r"""
     exp4: "NOT"i exp4        -> sauf
         | "(" exp ")"       -> parenth
         | TERME             -> terme
-    TERME: /[^\s()]+/       # sauf les espaces
+    TERME: /[^\s()]+/       # sauf les espaces et les parentheses
     %ignore " "             # ignore les espaces
 """
 @v_args(inline=True)
@@ -136,7 +136,7 @@ def rechercher_vecteur(requete, tf, idf, corpus_dir, docs):
     resultats=sorted(les_scores.items(), key=lambda x: x[1], reverse=True) # tri des resultats (pertinence)
     
     resultats_scores_snippets=[]
-    for doc, score in resultats[:10]:
+    for doc, score in resultats:
         chemin = os.path.join(corpus_dir, doc)
         with open(chemin,'r',encoding='utf-8') as f:
             texte=f.read()
