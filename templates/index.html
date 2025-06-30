@@ -16,7 +16,7 @@
         <input type="text" name="query" placeholder="Entrez votre requête" value="{{ query }}" required>
         <button type="submit">Rechercher</button>
     </form>
-     {% if correction and correction != query %}
+    {% if correction and correction != query %}
       <p style="color: #444;">
         Voulez-vous dire : <strong style="color: #0056b3;">{{ correction }}</strong> ?
       </p>
