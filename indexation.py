@@ -6,7 +6,10 @@ import multiprocessing
 from nltk.corpus import stopwords
 from nltk.stem.snowball import SnowballStemmer
 
-nltk.download('stopwords')
+try:
+    nltk.data.find('corpora/stopwords')
+except LookupError:
+    nltk.download('stopwords')
 
 def tokeniser(texte):
     texte = texte.lower()
@@ -25,8 +28,8 @@ def tokeniser(texte):
 
 def traiter_fichier(chemin_fichier):
     try:
-        with open(chemin_fichier, 'r', encoding='utf-8') as f:
-            contenu = f.read()
+        with open(chemin_fichier, 'r', encoding='utf-8', newline='') as f:
+            contenu = f.read().replace('\r\n', '\n').replace('\r', '\n')
             tokens = tokeniser(contenu)
             freqs = {}
             for token in tokens:
