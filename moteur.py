@@ -1,6 +1,5 @@
 import sys
 import recherche
-import os
 import interface as ui
 
 def main():
@@ -12,7 +11,7 @@ def main():
     index,tf,idf,lend,docs = ui.indexer_corpus(corpus_dir)
 
     while True:
-        requete = input("\n> tapez votre requête, « :reindex » pour relancer l'indexation ou « :exit » pour quitter  : ").strip()
+        requete = input("\n> tapez votre requête, « :reindex » pour relancer l'indexation ou « :exit » pour quitter : ").strip()
         if requete == ":exit":
             print("Au revoir !")
             break
@@ -22,16 +21,10 @@ def main():
         else:
             print(f"\n\n Recherche pour : {requete}")
             resultats=recherche.rechercher_vecteur(requete,tf,idf,corpus_dir,docs)
-            print("\n Voici les resultats les plus pertinents :\n")
-            i=1
-            for doc, score, snippet in resultats[:10]:
-                chemin = os.path.join(corpus_dir, doc)
-                print(f"\t{i}) "+ doc + f" --> Score cosinus : {score:.3f}")
-                print(" *************** ")
-                print(" *** Snippet *** :  " + snippet)
-                print(" *************** ")
-                print("|^|^|^|^| Chemin vers le fichier |^|^|^|^| : "+chemin+"\n")
-                i+=1
+            if(not resultats):
+                print("Aucun résultat trouvé.")
+            else:
+                ui.naviguer_pages(resultats,corpus_dir)
 
 if __name__ == "__main__":
     main()
