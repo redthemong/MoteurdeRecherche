@@ -5,6 +5,7 @@ import nltk
 import multiprocessing
 from nltk.corpus import stopwords
 from nltk.stem.snowball import SnowballStemmer
+from collections import Counter
 
 try:
     nltk.data.find('corpora/stopwords')
@@ -31,9 +32,7 @@ def traiter_fichier(chemin_fichier):
         with open(chemin_fichier, 'r', encoding='utf-8', newline='') as f:
             contenu = f.read().replace('\r\n', '\n').replace('\r', '\n')
             tokens = tokeniser(contenu)
-            freqs = {}
-            for token in tokens:
-                freqs[token] = freqs.get(token, 0) + 1
+            freqs = Counter(tokens)
             return os.path.basename(chemin_fichier), freqs, len(tokens)
     except Exception as e:
         print(f"Erreur avec {chemin_fichier} : {e}")

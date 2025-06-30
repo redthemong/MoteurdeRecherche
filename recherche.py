@@ -14,7 +14,7 @@ GRAMMAIRE=r"""
     exp4: "NOT"i exp4        -> sauf
         | "(" exp ")"       -> parenth
         | TERME             -> terme
-    TERME: /[^\s()]+/       # sauf les espaces
+    TERME: /[^\s()]+/       # sauf les espaces et les parentheses
     %ignore " "             # ignore les espaces
 """
 @v_args(inline=True)
