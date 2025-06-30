@@ -2,62 +2,76 @@ import os
 import re
 import math
 import nltk
+import multiprocessing
 from nltk.corpus import stopwords
 from nltk.stem.snowball import SnowballStemmer
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from collections import defaultdict
-import threading
 
 nltk.download('stopwords')
-
-lock = threading.Lock()
 
 def tokeniser(texte):
     texte = texte.lower()
     texte = re.sub(r'[^\w\s]', '', texte)
     tokens = texte.split()
 
-    # Gestion des STOP WORDS 
     stop_wordsfr = set(stopwords.words('french'))
     stop_wordsen = set(stopwords.words('english'))
-    tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr]
+    operateurs = {'and', 'or', 'not', 'AND', 'OR', 'NOT'}
+    tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr and t not in operateurs]
 
-    # Lemmatisation 
     stemmer = SnowballStemmer('french')
     tokens = [stemmer.stem(t) for t in tokens]
 
     return tokens
 
-def traiter_fichier(chemin, fichier):
-    with open(chemin, 'r', encoding='utf-8') as f:
-        contenu = f.read()
-    tokens = tokeniser(contenu)
-    local_index = defaultdict(dict)
-    local_freqs = {}
-
-    for token in tokens:
-        local_index[token][fichier] = local_index[token].get(fichier, 0) + 1
-
-    local_freqs[fichier] = len(tokens)
-    return local_index, local_freqs
+def traiter_fichier(chemin_fichier):
+    try:
+        with open(chemin_fichier, 'r', encoding='utf-8') as f:
+            contenu = f.read()
+            tokens = tokeniser(contenu)
+            freqs = {}
+            for token in tokens:
+                freqs[token] = freqs.get(token, 0) + 1
+            return os.path.basename(chemin_fichier), freqs, len(tokens)
+    except Exception as e:
+        print(f"Erreur avec {chemin_fichier} : {e}")
+        return None
 
 def construire_index(corpus_dir):
-    index = defaultdict(dict)
+    fichiers = [
+        os.path.join(corpus_dir, f)
+        for f in os.listdir(corpus_dir)
+        if f.endswith(".txt") or f.endswith(".md")
+    ]
+
+    with multiprocessing.Pool() as pool:
+        resultats = pool.map(traiter_fichier, fichiers)
+
+    index = {}
+    tf = {}
+    idf = {}
     freqs_doc = {}
-    fichiers = [f for f in os.listdir(corpus_dir) if f.endswith(".txt") or f.endswith(".md")]
-    chemins = [os.path.join(corpus_dir, f) for f in fichiers]
+    nb_docs = 0
 
-    with ThreadPoolExecutor() as executor:
-        futures = {executor.submit(traiter_fichier, chemin, fichier): fichier for chemin, fichier in zip(chemins, fichiers)}
-        for future in as_completed(futures):
-            local_index, local_freqs = future.result()
-            with lock:
-                for mot, docs in local_index.items():
-                    for doc, freq in docs.items():
-                        if doc in index[mot]:
-                            index[mot][doc] += freq
-                        else:
-                            index[mot][doc] = freq
-                freqs_doc.update(local_freqs)
+    for resultat in resultats:
+        if resultat is None:
+            continue
+        nom_doc, freqs, total_tokens = resultat
+        nb_docs += 1
+        freqs_doc[nom_doc] = total_tokens
+        for token, freq in freqs.items():
+            if token not in index:
+                index[token] = {}
+            index[token][nom_doc] = freq
 
-    return index, freqs_doc, len(fichiers)
+    # Calcul TF
+    for mot, docs in index.items():
+        tf[mot] = {}
+        for doc, freq in docs.items():
+            tf[mot][doc] = freq / freqs_doc[doc]
+
+    # Calcul IDF
+    for mot, docs in index.items():
+        df = len(docs)
+        idf[mot] = math.log(nb_docs / df) if df > 0 else 0.0
+
+    return index, tf, idf, nb_docs, freqs_doc.keys()
