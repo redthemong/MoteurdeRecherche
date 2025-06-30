@@ -12,7 +12,7 @@ def main():
     index,tf,idf,lend,docs = ui.indexer_corpus(corpus_dir)
 
     while True:
-        requete = input("\n> tapez votre requête, ou « :exit » pour quitter : ").strip()
+        requete = input("\n> tapez votre requête, « :reindex » pour relancer l'indexation ou « :exit » pour quitter  : ").strip()
         if requete == ":exit":
             print("Au revoir !")
             break
