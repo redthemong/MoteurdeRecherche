@@ -37,10 +37,19 @@
             <p>Aucun résultat trouvé pour "{{ query }}".</p>
         {% endif %}
     {% endif %}
+    {% if total_page > 1 %}
+    <div class="pagination">
+        {% if page_courante > 0 %}
+          <a href="/?page={{page_courante-1}}&query={{ query|urlencode }}">Précédent</a>
+        {% endif %}
 
-       
+        <span> Page {{ page_courante+1 }} sur {{ total_page }}</span>
 
+        {% if page_courante < total_page - 1 %}
+          <a href="/?page={{ page_courante + 1 }}&query={{ query|urlencode }}">Suivant</a>
+        {% endif %}
     </div>
+    {% endif %}
 <script>
   const toggleButton = document.getElementById('toggle-dark-mode');
 
