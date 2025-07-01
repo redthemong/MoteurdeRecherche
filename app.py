@@ -4,7 +4,7 @@ import recherche
 import os
 from spellchecker import SpellChecker
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder='web/templates',static_folder='web/static')
 
 corpus_dir = "./corpus"
 index, tf, idf, lend, docs = indexation.construire_index(corpus_dir)
