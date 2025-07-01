@@ -1,13 +1,12 @@
 from flask import Flask, request, render_template
 import indexation
 import recherche
-import os
 from spellchecker import SpellChecker
 
 app = Flask(__name__, template_folder='web/templates',static_folder='web/static')
 
 corpus_dir = "./corpus"
-index, tf, idf, lend, docs = indexation.construire_index(corpus_dir)
+index, tf, idf, lend, docs = indexation.construire_index_web(corpus_dir)
 spell_fr = SpellChecker(language='fr')
 
 def corriger_requete(requete):
