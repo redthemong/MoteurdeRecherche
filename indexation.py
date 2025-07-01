@@ -3,6 +3,7 @@ import re
 import math
 import nltk
 import multiprocessing
+from collections import Counter
 from nltk.corpus import stopwords
 from nltk.stem.snowball import SnowballStemmer
 
@@ -11,19 +12,20 @@ try:
 except LookupError:
     nltk.download('stopwords')
 
+stop_wordsfr = set(stopwords.words('french'))
+stop_wordsen = set(stopwords.words('english'))
+stemmer = SnowballStemmer('french')
+
 def tokeniser(texte):
     texte = texte.lower()
     texte = re.sub(r'[^\w\s]', '', texte)
     tokens = texte.split()
 
     # Gestion des STOP WORDS 
-    stop_wordsfr = set(stopwords.words('french'))
-    stop_wordsen = set(stopwords.words('english'))
     operateurs={'and','or','not','AND','OR','NOT'}
     tokens = [t for t in tokens if t not in stop_wordsen and t not in stop_wordsfr and t not in operateurs]
 
     # Lemmatisation 
-    stemmer = SnowballStemmer('french')
     tokens = [stemmer.stem(t) for t in tokens]
 
     return tokens
@@ -72,9 +74,7 @@ def traiter_fichier(chemin_fichier):
         with open(chemin_fichier, 'r', encoding='utf-8', newline='') as f:
             contenu = f.read().replace('\r\n', '\n').replace('\r', '\n')
             tokens = tokeniser(contenu)
-            freqs = {}
-            for token in tokens:
-                freqs[token] = freqs.get(token, 0) + 1
+            freqs = Counter(tokens)
             return os.path.basename(chemin_fichier), freqs, len(tokens)
     except Exception as e:
         print(f"Erreur avec {chemin_fichier} : {e}")
