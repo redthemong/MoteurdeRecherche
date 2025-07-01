@@ -74,7 +74,7 @@ python app.py
 ```
 Ensuite :
 
-- Appuyez sur le lien Flask (Ctrl + clic)
+- Une fois lancé, ouvrez le lien Flask affiché dans le terminal (Ctrl + clic).
 - Pour arrêter le serveur : `Ctrl + C` dans le terminal
 
 ---
