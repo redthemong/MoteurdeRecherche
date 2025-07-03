@@ -23,6 +23,9 @@ On vous explique pas à pas quoi faire :
 python --version      # ou python3 --version
 pip --version         # ou pip3 --version
 ```
+- Vérifier si Git est installé :  
+  ```bash
+  git --version
 
 ## Installation et lancement
 
