@@ -17,7 +17,7 @@ def main():
             break
         elif requete == ":reindex":
             print("Reindexation demandée…")
-            index = ui.indexer_corpus(corpus_dir)
+            index,tf,idf,lend,docs = ui.indexer_corpus(corpus_dir)
         else:
             print(f"\n\n Recherche pour : {requete}")
             resultats=recherche.rechercher_vecteur(requete,tf,idf,corpus_dir,docs)
